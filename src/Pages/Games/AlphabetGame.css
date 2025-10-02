@@ -1,0 +1,157 @@
+:root {
+  --navbar-height: 80px; /* Matches Nav.css, Contact.css, Home.css, Stories.css, GameDetail.css */
+}
+
+.alphabet-game {
+  padding: calc(var(--navbar-height) + 2rem) 1.5rem;
+  text-align: center;
+  min-height: calc(100vh - var(--navbar-height));
+  background: linear-gradient(to bottom right, #fff8f0, #f0f8ff); /* Consistent with Home, Contact, GameDetail */
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  box-sizing: border-box;
+}
+
+.alphabet-game h1 {
+  font-size: 2.5rem;
+  color: #ff5722;
+  margin-bottom: 0.5rem;
+}
+
+.alphabet-game p {
+  font-size: 1.2rem;
+  color: #444;
+  margin-bottom: 1.5rem;
+}
+
+.letters-grid {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.letter-button {
+  padding: 1.2rem;
+  font-size: 1.8rem;
+  min-width: 60px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.letter-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.selected-display {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: #fceabb;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: fadeIn 0.5s ease;
+}
+
+.selected-display h2 {
+  font-size: 1.6rem;
+  color: #4caf50;
+  margin-bottom: 1rem;
+}
+
+.selected-image {
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* Fade-in animation for selected display */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .alphabet-game {
+    padding: calc(var(--navbar-height) + 1.5rem) 1rem;
+  }
+
+  .alphabet-game h1 {
+    font-size: 2rem;
+  }
+
+  .alphabet-game p {
+    font-size: 1rem;
+  }
+
+  .letters-grid {
+    gap: 1rem;
+  }
+
+  .letter-button {
+    padding: 1rem;
+    font-size: 1.5rem;
+    min-width: 50px;
+  }
+
+  .selected-display {
+    padding: 1rem;
+  }
+
+  .selected-display h2 {
+    font-size: 1.4rem;
+  }
+
+  .selected-image {
+    max-width: 120px;
+  }
+}
+
+@media (max-width: 480px) {
+  .alphabet-game {
+    padding: calc(var(--navbar-height) + 1rem) 0.5rem;
+  }
+
+  .alphabet-game h1 {
+    font-size: 1.6rem;
+  }
+
+  .alphabet-game p {
+    font-size: 0.9rem;
+  }
+
+  .letters-grid {
+    gap: 0.8rem;
+  }
+
+  .letter-button {
+    padding: 0.8rem;
+    font-size: 1.3rem;
+    min-width: 45px;
+  }
+
+  .selected-display {
+    padding: 0.8rem;
+  }
+
+  .selected-display h2 {
+    font-size: 1.2rem;
+  }
+
+  .selected-image {
+    max-width: 100px;
+  }
+}

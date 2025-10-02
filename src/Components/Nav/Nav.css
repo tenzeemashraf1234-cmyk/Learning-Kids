@@ -1,0 +1,151 @@
+:root {
+  --navbar-height: 80px;
+}
+
+.navbar {
+  background: linear-gradient(45deg, #efa988, #81c784);
+  height: var(--navbar-height);
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-y: hidden; /* Prevent vertical overflow if content wraps */
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 1.5rem;
+  flex-wrap: wrap; /* Allow wrapping to new lines if needed */
+  overflow-x: auto; /* Horizontal scroll on small screens if it overflows */
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-img {
+  width: clamp(30px, 5vw, 40px);
+  height: auto;
+  border-radius: 50%;
+}
+
+.logo-text {
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  color: white;
+}
+
+.search-bar {
+  padding: 0.5rem;
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  border-radius: 20px;
+  border: none;
+  width: clamp(100px, 20vw, 200px);
+}
+
+.nav-links {
+  display: flex;
+  gap: clamp(0.8rem, 2vw, 1.5rem);
+}
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: #ffeb3b;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: clamp(0.5rem, 1vw, 1rem);
+}
+
+.login-btn,
+.signup-btn {
+  padding: clamp(0.4rem, 1vw, 0.6rem) clamp(0.8rem, 2vw, 1rem);
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.login-btn {
+  background: #daaa48;
+  color: white;
+}
+
+.signup-btn {
+  background: #e3f0ab;
+  color: white;
+}
+
+.login-btn:hover {
+  background: #f7ae98;
+}
+
+.signup-btn:hover {
+  background: #1565c0;
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    padding: 0 1rem;
+    /* Keep flex-wrap: wrap; from base styles */
+  }
+  .search-bar {
+    width: 150px;
+  }
+  .nav-links {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-container {
+    padding: 0 0.5rem;
+    /* flex-direction: column;  <-- Removed to prevent vertical stacking */
+    gap: 0.5rem; /* Reduced gap for better fit */
+    flex-wrap: wrap; /* Allow wrapping horizontally */
+    overflow-x: auto; /* Scroll horizontally if needed */
+    justify-content: flex-start; /* Align to left for better mobile feel */
+  }
+  .search-bar {
+    width: 100%; /* Full width but allow wrapping */
+    max-width: 120px;
+  }
+  .nav-links {
+    /* flex-direction: column;  <-- Removed to keep links horizontal */
+    /* align-items: center;    <-- Optional: Remove if you don't want centering */
+    gap: 0.5rem; /* Smaller gap for small screens */
+    flex-wrap: nowrap; /* Prevent links from wrapping; use wrap if preferred */
+    white-space: nowrap; /* Keep links in one line */
+  }
+  .auth-buttons {
+    /* flex-direction: column;  <-- Removed to keep buttons horizontal */
+    /* width: 100%;            <-- Removed; let them wrap naturally */
+    gap: 0.5rem; /* Smaller gap */
+    flex-wrap: nowrap; /* Keep buttons in row */
+  }
+  .login-btn,
+  .signup-btn {
+    /* width: 100%;            <-- Removed; keep natural width */
+    /* max-width: 120px;       <-- Optional: Keep if you want a max size */
+    padding: 0.4rem 0.8rem; /* Smaller padding for fit */
+  }
+}

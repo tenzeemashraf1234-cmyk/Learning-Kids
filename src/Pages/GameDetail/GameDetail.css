@@ -1,0 +1,209 @@
+:root {
+  --navbar-height: 80px; /* Matches Nav.css, Contact.css, Home.css, Stories.css */
+}
+
+.game-detail-page {
+  padding: calc(var(--navbar-height) + 2rem) 1.5rem;
+  text-align: center;
+  min-height: calc(100vh - var(--navbar-height));
+  background: linear-gradient(to bottom right, #fff8f0, #f0f8ff); /* Consistent with Home, Contact */
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  box-sizing: border-box;
+}
+
+.game-detail-page h1 {
+  font-size: 2.5rem;
+  color: #ff5722;
+  margin-bottom: 0.5rem;
+}
+
+.game-detail-page p {
+  font-size: 1.2rem;
+  color: #444;
+  margin-bottom: 1.5rem;
+}
+
+.alphabet-game {
+  margin-top: 1.5rem;
+}
+
+.alphabet-game h2 {
+  font-size: 1.8rem;
+  color: #4caf50;
+  margin-bottom: 1rem;
+}
+
+.win-message {
+  font-size: 1.6rem;
+  color: #ff4081;
+  margin-bottom: 1rem;
+  animation: bounceIn 0.5s ease;
+}
+
+.letters, .pictures {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+
+.letter-card {
+  padding: 1.2rem;
+  background: linear-gradient(45deg, #ffebc6, #ffe082);
+  border-radius: 12px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  min-width: 60px;
+  cursor: grab;
+  transition: transform 0.3s, box-shadow 0.3s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.letter-card:hover {
+  transform: scale(1.1);
+}
+
+.letter-card.matched {
+  background: linear-gradient(45deg, #b9fbc0, #81c784);
+  cursor: default;
+  text-decoration: line-through;
+  transform: scale(0.95);
+}
+
+.picture-card {
+  padding: 1.2rem;
+  background: linear-gradient(45deg, #cce7ff, #90caf9);
+  border-radius: 12px;
+  font-size: 2rem;
+  min-width: 60px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s;
+}
+
+.picture-card:hover {
+  transform: scale(1.05);
+}
+
+.coming-soon {
+  margin-top: 1.5rem;
+}
+
+.coming-soon h3 {
+  font-size: 1.6rem;
+  color: #ff9800;
+  margin-bottom: 1rem;
+}
+
+.coming-soon img {
+  width: 100%;
+  max-width: 200px;
+  height: auto;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.coming-soon p {
+  font-size: 1.1rem;
+  color: #444;
+}
+
+/* Bounce animation for win message */
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .game-detail-page {
+    padding: calc(var(--navbar-height) + 1.5rem) 1rem;
+  }
+
+  .game-detail-page h1 {
+    font-size: 2rem;
+  }
+
+  .game-detail-page p {
+    font-size: 1rem;
+  }
+
+  .alphabet-game h2 {
+    font-size: 1.6rem;
+  }
+
+  .win-message {
+    font-size: 1.4rem;
+  }
+
+  .letter-card, .picture-card {
+    padding: 1rem;
+    min-width: 50px;
+    font-size: 1.3rem;
+  }
+
+  .coming-soon img {
+    max-width: 150px;
+  }
+
+  .coming-soon h3 {
+    font-size: 1.4rem;
+  }
+
+  .coming-soon p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-detail-page {
+    padding: calc(var(--navbar-height) + 1rem) 0.5rem;
+  }
+
+  .game-detail-page h1 {
+    font-size: 1.6rem;
+  }
+
+  .game-detail-page p {
+    font-size: 0.9rem;
+  }
+
+  .alphabet-game h2 {
+    font-size: 1.4rem;
+  }
+
+  .win-message {
+    font-size: 1.2rem;
+  }
+
+  .letters, .pictures {
+    gap: 0.8rem;
+  }
+
+  .letter-card, .picture-card {
+    padding: 0.8rem;
+    min-width: 45px;
+    font-size: 1.1rem;
+  }
+
+  .coming-soon img {
+    max-width: 120px;
+  }
+
+  .coming-soon h3 {
+    font-size: 1.2rem;
+  }
+
+  .coming-soon p {
+    font-size: 0.85rem;
+  }
+}
